@@ -2,21 +2,20 @@
 GET http://localhost:4004/odata/v4/nursery/$metadata
 
 ### Create User 
-POST http://localhost:4004/odata/v4/nursery/Users?$expand=userRole($expand=role)
+POST http://localhost:4004/odata/v4/nursery/Users
 Content-Type: application/json
 
 {
-        "email"   : "sumit@gmail.com",
-        "fullName": "sumit patel",
-        "password": "12345",
-        "userRole": [
+    "fullName": "Sumit Patel",
+    "email": "sumitpatel@example.com",
+    "password": "12345678",
+    "userRole": [
         {
-        "role": {
-                "role": "Admin"
-                }
-         }
-      ]
+            "role_roleId": "1"
+        }
+    ]
 }
+
 ### PATCH
 PATCH http://localhost:4004/odata/v4/nursery/Users/2
 Content-Type:  application/json
@@ -33,7 +32,6 @@ POST http://localhost:4004/odata/v4/nursery/Images
 Content-Type: application/json
 
 { 
-    "imageId" : 1,
     "imageUrl": "https://img.freepik.com/free-psd/calathea-ornata-plant-grey-pot-vibrant-indoor-plant_191095-81495.jpg",
     "altText":  "A beautiful Calathea ornata"
 }
@@ -47,13 +45,12 @@ POST http://localhost:4004/odata/v4/nursery/Plants
 Content-Type: application/json
 
 {
-    "plantId": 1,
     "commonName": "Calathea",
     "scientificName": "Calathea ornata",
     "price": 25.50,
     "stockQuantity": 10,
-    "category_categoryId": 1,
-    "image_imageId": 1
+    "category_categoryId": "f82d80cb-2b77-43b9-b84a-483ff228c05b",
+    "image_imageId": "69a3eb13-118b-460d-b41c-430601756b8d"
 }
 
 
@@ -63,15 +60,19 @@ POST http://localhost:4004/odata/v4/nursery/Orders
 Content-Type: application/json
 
 {   
-    "totalRevenue": 51.00,
     "orderStatus": "Pending",
-    "user_userId": "22553002-c471-4b21-83e4-4b0cbb8f9370",
+    "totalRevenue": "500",
+    "user_userId": "717f0593-796f-4048-8111-998e1fa83cf8",
     "orderItems": [
-        {
-           
-            "quantity": 2,
-            "pricePerUnit": 25.50,
-            "plant_plantId": "21160153-d19a-44de-86b1-9cb4e87068b4"
+        {   
+            "plant_plantId": "d9e224ff-ce49-4e07-8a26-9ed321313d7c",
+            "pricePerUnit" : "25",
+            "quantity": "10"
+        },
+        {   
+            "plant_plantId": "d9e224ff-ce49-4e07-8a26-9ed321313d7c",
+            "pricePerUnit": "25",
+            "quantity": "10"
         }
     ]
 }

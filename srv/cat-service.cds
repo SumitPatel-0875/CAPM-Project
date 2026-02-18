@@ -22,13 +22,13 @@ service NurseryService {
   entity Order_Items as projection on my.UserOrders.orderItems;
 
   // Views
-  view GetRevenue(status: String) as
-    select from my.UserOrders.Orders {
-      key 'Total'           as ID    : String,
-          sum(totalRevenue) as total : Decimal(15, 2)
-    }
-    where
-      orderStatus = :status;
+  // view GetRevenue(status: String) as
+  //   select from my.UserOrders.Orders {
+  //     key 'Total'           as ID    : String,
+  //         sum(totalRevenue) as total : Decimal(15, 2)
+  //   }
+  //   where
+  //     orderStatus = :status;
 
 
   // Action  for Post

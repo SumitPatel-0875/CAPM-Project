@@ -86,7 +86,7 @@ entity orderItems {
     key orderItemId  : UUID;
         quantity     : Integer @assert.range: [
             6,
-            null
+            999999
         ]; // should be order greater than 5 quantity
         pricePerUnit : Decimal(10, 2);
         order        : Association to Orders;
