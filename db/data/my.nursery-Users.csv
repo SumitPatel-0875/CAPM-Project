@@ -1,0 +1,3 @@
+userId,fullName,email,password,createdAt,createdBy,modifiedAt,modifiedBy
+22553001-8a37-4967-9cc7-a373055c8197,fullName-22553001,email-22553001,password-22553001,2010-08-28T00:00:00.000Z,createdBy.dfe09@example.org,2003-05-07T00:00:00.000Z,modifiedBy.dfe09@example.com
+22553002-c471-4b21-83e4-4b0cbb8f9370,fullName-22553002,email-22553002,password-22553002,2007-11-22T00:00:00.000Z,createdBy.dfe0a@example.org,2015-05-31T00:00:00.000Z,modifiedBy.dfe0a@example.org

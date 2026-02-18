@@ -1,0 +1,62 @@
+### Get All Users 
+GET http://localhost:4004/odata/v4/nursery/User
+
+### Create User 
+
+POST http://localhost:4004/odata/v4/nursery/User
+Content-Type : application/json
+
+{
+      "userName": "Vinay",
+      "email": "john@gmail.com",
+      "PhoneNo": "9876543212",
+      "hobbies": ["Photography", "Hiking"]
+}
+
+### Update User 
+PUT  http://localhost:4004/odata/v4/nursery/User
+Content-Type : application/json
+
+{
+      "ID": "4ba3ad13-2964-4491-bf35-202bc6f66985",
+      "userName": "Vinay sharma",
+      "email": "sumit@gmail.com",
+      "PhoneNo": "9876543212",
+      "hobbies": [
+        "Photography",
+        "Hiking"
+      ]
+}
+
+### Update User using Patch 
+PATCH http://localhost:4004/odata/v4/nursery/User(72ee2c49-6b22-49cf-b1b2-39146c47d20d)
+Content-Type : application/json 
+
+{
+    "email": "sumit@example.com"
+}
+
+### Delete User 
+DELETE http://localhost:4004/odata/v4/nursery/User(1c78ff19-c121-4562-9270-08a4e517c346)
+
+
+################################## Plant Entity ###################3
+
+### Get All Plants 
+GET http://localhost:4004/odata/v4/nursery/Plant 
+
+
+### Post Plant (Create Plant)
+POST http://localhost:4004/odata/v4/nursery/Plant 
+Content-Type : application/json
+
+{
+    "scientificName": "Dracaena trifasciata",
+    "color": "Yellow-Green",
+    "isIndoor": true,
+    "lastWatered": "2026-02-01T09:30:00Z",
+    "price": 18.750,
+    "features": ["Drought Tolerant",
+                 "Low Light"]
+}
+ 

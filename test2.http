@@ -1,0 +1,131 @@
+### Get Service Metadata
+GET http://localhost:4004/odata/v4/nursery/$metadata
+
+### Create User 
+POST http://localhost:4004/odata/v4/nursery/Users?$expand=userRole($expand=role)
+Content-Type: application/json
+
+{
+        "email"   : "sumit@gmail.com",
+        "fullName": "sumit patel",
+        "password": "12345",
+        "userRole": [
+        {
+        "role": {
+                "role": "Admin"
+                }
+         }
+      ]
+}
+### PATCH
+PATCH http://localhost:4004/odata/v4/nursery/Users/2
+Content-Type:  application/json
+
+{
+     "role": "User"
+}
+
+### Get All Users (many to many Association)
+GEt http://localhost:4004/odata/v4/nursery/Users?$expand=userRole($expand=role,user)
+
+### 2. Create Image
+POST http://localhost:4004/odata/v4/nursery/Images
+Content-Type: application/json
+
+{ 
+    "imageId" : 1,
+    "imageUrl": "https://img.freepik.com/free-psd/calathea-ornata-plant-grey-pot-vibrant-indoor-plant_191095-81495.jpg",
+    "altText":  "A beautiful Calathea ornata"
+}
+
+### Get all Images
+Get http://localhost:4004/odata/v4/nursery/Images
+
+
+### 3. Create Plant 
+POST http://localhost:4004/odata/v4/nursery/Plants
+Content-Type: application/json
+
+{
+    "plantId": 1,
+    "commonName": "Calathea",
+    "scientificName": "Calathea ornata",
+    "price": 25.50,
+    "stockQuantity": 10,
+    "category_categoryId": 1,
+    "image_imageId": 1
+}
+
+
+
+### 5. Deep Insert: Creation of Order with OrderItem as we have used composition that'why child will insert with parent 
+POST http://localhost:4004/odata/v4/nursery/Orders
+Content-Type: application/json
+
+{   
+    "totalRevenue": 51.00,
+    "orderStatus": "Pending",
+    "user_userId": "22553002-c471-4b21-83e4-4b0cbb8f9370",
+    "orderItems": [
+        {
+           
+            "quantity": 2,
+            "pricePerUnit": 25.50,
+            "plant_plantId": "21160153-d19a-44de-86b1-9cb4e87068b4"
+        }
+    ]
+}
+
+### Get All Orders with Navigation Property
+GET http://localhost:4004/odata/v4/nursery/Orders('1')?$expand=orderItems,user
+
+#######################
+### Get view Data (GET Revenue By OrderStatus)
+GET http://localhost:4004/odata/v4/nursery/GetRevenue(status='Completed')/Set
+
+
+### Action  (User Authentication API)
+POST  http://localhost:4004/odata/v4/nursery/userVerification
+Content-Type: application/json
+
+{
+    "email": "amit@example.com",
+    "password": "12345"
+}
+
+### function with Parameter (Get All Plants By CategoryName)
+GET http://localhost:4004/odata/v4/nursery/getPlantsByCategory(categoryName='categoryName-20731847')
+
+## CREATE , READ , UPDATE, DELETE SQL SYNTAX 
+### Create Plant 
+POST http://localhost:4004/odata/v4/nursery/Plants
+Content-Type: application/json
+
+{
+    
+    "plantId": 2,
+    "commonName": "Rose",
+    "scientificName": "Rose",
+    "price": 25.50,
+    "stockQuantity": 10,
+    "category_categoryId": 1,
+    "image_imageId": 1
+
+}
+### Update Plant 
+PATCH  http://localhost:4004/odata/v4/nursery/Plants('2')
+Content-Type: application/json
+
+{
+      
+      "category_categoryId": 1,
+      "commonName": "R",
+      "image_imageId": 1,
+      "price": "25.50",
+      "scientificName": "R",
+      "stockQuantity": 10
+}
+
+
+###  Get all Plants
+GET http://localhost:4004/odata/v4/nursery/Plants
